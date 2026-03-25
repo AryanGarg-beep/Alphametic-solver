@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphametic Solver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <h1>α Alphametic Solver</h1>
+    <p>Each letter represents a unique digit &nbsp;·&nbsp; Leading letters cannot be zero</p>
+  </header>
+
+  <main>
+
+    <!-- Input -->
+    <div class="card">
+      <div class="input-group">
+        <label for="puzzle-input">Puzzle</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="puzzle-input"
+            placeholder="e.g. SEND + MORE = MONEY"
+            value="SEND + MORE = MONEY"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="solve-btn">Solve</button>
+        </div>
+        <div class="examples">
+          <span>Examples:</span>
+          <button data-puzzle="SEND + MORE = MONEY">SEND + MORE</button>
+          <button data-puzzle="BASE + BALL = GAMES">BASE + BALL</button>
+          <button data-puzzle="TO + GO = OUT">TO + GO</button>
+          <button data-puzzle="EAT + THAT = APPLE">EAT + THAT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spinner -->
+    <div id="spinner">
+      <div class="dot-spin"></div>
+      <div class="dot-spin"></div>
+      <div class="dot-spin"></div>
+      <span>Solving&hellip;</span>
+    </div>
+
+    <!-- Result -->
+    <div class="card" id="result">
+      <div class="result-header">Result</div>
+      <div id="result-body"></div>
+    </div>
+
+    <!-- Step-by-step explainer -->
+    <div class="card" id="explainer">
+      <div class="explainer-header">How it was solved</div>
+      <div id="steps-body"></div>
+    </div>
+
+  </main>
+
+  <footer>Alphametic Solver &mdash; Flask + Vanilla JS</footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
